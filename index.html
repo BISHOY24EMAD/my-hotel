@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In - GRAND HYATT</title>
+<link rel="icon" type="image/png" href="Logoo.PNG">
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.login-form-box{
+    background:#fff;
+    padding:40px;
+    width:90%;
+    max-width:450px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+h2{
+    text-align:center;
+    color:#d0004b;
+}
+.input-group{margin-bottom:20px;}
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+.submit-btn{
+    background:#d0004b;
+    color:#fff;
+    border:none;
+    width:100%;
+    padding:14px;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+}
+.submit-btn:hover{background:#9e003a;}
+</style>
+</head>
+
+<body>
+
+<div class="login-form-box">
+<h2>Login</h2>
+<form id="loginForm">
+    <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+    </div>
+
+    <button type="submit" class="submit-btn">Login</button>
+</form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault(); // يمنع إعادة تحميل الصفحة
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if(username === "" || password === ""){
+        alert("Please enter both username and password!");
+        return;
+    }
+
+    // لو كل شيء تمام
+    window.location.href = "home.html";
+});
+</script>
+
+</body>
+</html>
